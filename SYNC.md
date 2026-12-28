@@ -1,5 +1,29 @@
 # 插件同步记录
 
+## 2026-12-28：登记 EchoMind 会议纪要 0.2.3
+
+新增 `@local/echomind` `0.2.3`，安装来源固定到 Gitee `main` 分支上的提交 `c247d53c739997dcd01c827fcca9c0ed2b32c206`（合并 `wzx/echomind-0.2.3` 的提交；插件目录内容与功能提交 `9783f7e` 相同），路径 `plugins/echomind`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-28T00:32:46-08:00`（Unix 秒 `1798446766`）。历史版本 `0.2.2`、`0.2.1`、`0.2.0`、`0.1.1`、`0.1.0` 保留原提交，插件主页改指新提交。
+
+- EchoMind 会议纪要 `0.2.3`：
+  - **会议详情页待办内联增删改**：在会议详情弹窗「待办」区块新增「编辑待办」模式，支持直接修改待办标题、负责人（内部成员 / 外部联系人）、截止日期与删除，以及新增人工待办（标记 `manual: true`）；修改通过受控宿主 RPC `updateMeetingTodos` 落盘，附带 `todosRevision` 乐观锁防并发覆盖，保存后自动刷新会议状态并触发知识库同步；已推送至飞书任务的待办（含 `feishuTaskId`）保持只读锁定保护。
+  - **双路独立审查安全与一致性加固**：
+    - 暂存的对话待办确认卡记录逐行 `sourceRevision`，详情页修改未推送待办后拒绝陈旧卡片覆盖推送（`DRAFT_STALE`），同时保留已推送项的幂等重试；
+    - 严格校验跨公司、跨账号与历史无 `owner` 会议归属，校验新增或变更内部负责人属于当前企业非外部通讯录，并在异步拉取通讯录后二次复核账号与任务状态；
+    - 增删改待办写入会议级 `todosEditedAt` 并纳入 `manualEditsRevision`，重新生成纪要或重分声纹前须经用户明确确认覆写，录音/转写/待处理阶段互斥禁止编辑；
+    - 改名 AI 抽取待办时服务端保留可信 `sourceTitle` 确保重算去重锚点不丢失，未改动的外部联系人完整保留原归属字段；
+    - 全部 4 处会议详情弹窗按 `meetingId` 设 `key` 并按加载序号隔离异步状态，编辑草稿引用跳转校验 `transcriptRevision`。
+
+### 本次实际验证
+
+- **官方校验**：使用本机小智办公客户端内置的 `@deepseek-ai/dsh-plugin-market-index` 执行 `parseMarketIndex` 与 `marketInstallTarget` 校验完整索引（9 个插件、35 个版本），全部通过；`git diff --check` 通过。
+  - `marketInstallTarget` 生成的安装参数为 `git+https://gitee.com/groundhogtang/shanzhi-plugin.git#c247d53c739997dcd01c827fcca9c0ed2b32c206&path:/plugins/echomind`。
+- **源码同步、双路独立审查与自动化测试**：已将 `c247d53c739997dcd01c827fcca9c0ed2b32c206` 推送至 GitHub（`shanzhi-digital/shanzhi-plugin`）与 Gitee（`groundhogtang/shanzhi-plugin`），并通过匿名 HTTPS `git ls-remote` 确认 Gitee 远端 `refs/heads/main` 可匿名读取；经两路只读独立盲审并完成全部 6 处 P1/P2 闭环整改；在合并后的 `main` 上运行 `node --check client.js` 与 `npm test`，**124/124 全部通过**（含新增 11 项回归单测）；核对插件目录 Markdown 与 JSON 无内部宿主代号。
+- **本机桌面端安装**：已 `npm pack` 产出 `local-echomind-0.2.3.tgz`（35 文件、294.0 kB）并覆盖安装至本机小智办公桌面端（`~/.dsh/profiles/desktop`）。
+
+未验证以下内容。条目保留「公开来源、仅登记」，`engines` 保持空要求。
+- 从「发现」页刷新后经 Gitee 索引全新安装或升级至 `0.2.3`；
+- `0.2.3` 在桌面端真机 UI 交互、真实飞书任务推送及 Windows 实机上的完整联调。
+
 ## 2026-12-22：登记公文模板写作 0.1.7
 
 新增 `@local/gongwen-template` `0.1.7`，安装来源固定到 Gitee `main` 分支上的提交 `dc1689f331cec0159278319ff50cad4041ef5680`（合并 `wzx/gongwen-template-0.1.7` 的提交；插件目录内容与功能提交 `9407cda` 相同），路径 `plugins/gongwen-template`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-22T18:02:29-08:00`（Unix 秒 `1797991349`）。历史版本 `0.1.6`、`0.1.5`、`0.1.0` 保留原提交，插件主页改指新提交。
