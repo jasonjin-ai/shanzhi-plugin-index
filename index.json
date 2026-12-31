@@ -434,12 +434,12 @@
       "name": "@local/echomind",
       "title": { "en": "EchoMind Meeting Minutes", "zh": "EchoMind 会议纪要" },
       "description": {
-        "en": "Connects to EchoMind via Feishu browser authorization (multiple accounts, revocable): zero-config official runtime and domestic-accelerated speech model downloads, local dual-track real-time recording with system-audio warnings, offline speech transcription and speaker voiceprint recognition, evidence-grounded meeting minutes with manual editing and inline todo editing (optimistic locking, push protection, and regeneration overwrite guard), dual-track audio playback, paged long-meeting transcripts with cross-page evidence jumps and recording marks, persistent recovery across restarts, company-scoped data isolation, todo confirmation cards for Feishu tasks (regenerating minutes does not create duplicate tasks), and DataHub meeting-minutes knowledge base sync. 5 built-in skills (live meeting, review and push, search and trace, import audio, cross-system follow-up).",
-        "zh": "通过飞书浏览器授权连接 EchoMind（支持多账户、可吊销、按公司隔离会议数据），开箱一键下载官方原生录音/转写组件与国内加速离线语音模型；提供本机双轨实时录音（含系统声音静音与异常告警）、离线语音转写与声纹识别、带出处结构化纪要与待办内联增删改（含版本锁、已推送保护与重算覆盖确认）及时间轴双轨原声回放、长会议逐字稿分页与跨页出处定位、录音重点标记、断点等待自动续跑、待办确认卡片推送飞书任务（重新生成纪要不重复建任务）及 DataHub 会议纪要知识库同步；内置实时会议、纪要审阅推飞书、原话检索溯源、外部音频导入、跨系统跟进 5 个 skill。"
+        "en": "Connects to EchoMind via Feishu browser authorization (multiple accounts, revocable): zero-config official runtime and domestic-accelerated speech model downloads, local dual-track real-time recording with minimizable/hideable floating recorder bar and system-audio warnings, offline speech transcription and speaker voiceprint recognition (renaming a speaker syncs structured minutes, unpushed todos, and knowledge base), evidence-grounded meeting minutes with manual editing, inline todo editing and direct Feishu task confirmation/push from meeting detail, safe local meeting deletion (with knowledge base withdrawal), dual-track audio playback, paged long-meeting transcripts with cross-page evidence jumps and recording marks, persistent recovery across restarts, company-scoped data isolation, todo confirmation cards for Feishu tasks (regenerating minutes does not create duplicate tasks), and DataHub meeting-minutes knowledge base sync. 5 built-in skills (live meeting, review and push, search and trace, import audio, cross-system follow-up).",
+        "zh": "通过飞书浏览器授权连接 EchoMind（支持多账户、可吊销、按公司隔离会议数据），开箱一键下载官方原生录音/转写组件与国内加速离线语音模型；提供本机双轨实时录音（支持悬浮录音条最小化/隐藏、侧栏快捷控制与系统声音静音告警）、离线语音转写与声纹识别（修改说话人名称同步更新结构化纪要正文、未推送待办与知识库）、带出处结构化纪要与待办内联增删改/详情页直接勾选推送飞书任务、安全删除本地会议（联动撤回知识库）、时间轴双轨原声回放、长会议逐字稿分页与跨页出处定位、录音重点标记、断点等待自动续跑、待办确认卡片推送飞书任务（重新生成纪要不重复建任务）及 DataHub 会议纪要知识库同步；内置实时会议、纪要审阅推飞书、原话检索溯源、外部音频导入、跨系统跟进 5 个 skill。"
       },
       "icon": "icons/echomind.svg",
       "author": "Shanzhi Digital",
-      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/c247d53c739997dcd01c827fcca9c0ed2b32c206/plugins/echomind",
+      "homepage": "https://gitee.com/groundhogtang/shanzhi-plugin/tree/def5b15de4421ea6efba523c697a55279575e070/plugins/echomind",
       "repository": {
         "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
         "directory": "plugins/echomind"
@@ -450,6 +450,17 @@
         "labels": ["shanzhi", "public-source", "listing-only"]
       },
       "versions": [
+        {
+          "version": "0.2.4",
+          "publishTimestamp": 1798689611,
+          "source": {
+            "type": "git",
+            "url": "https://gitee.com/groundhogtang/shanzhi-plugin.git",
+            "commit": "def5b15de4421ea6efba523c697a55279575e070",
+            "path": "plugins/echomind"
+          },
+          "engines": {}
+        },
         {
           "version": "0.2.3",
           "publishTimestamp": 1798446766,

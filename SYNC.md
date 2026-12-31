@@ -1,5 +1,27 @@
 # 插件同步记录
 
+## 2026-12-30：登记 EchoMind 会议纪要 0.2.4
+
+新增 `@local/echomind` `0.2.4`，安装来源固定到 Gitee `main` 分支上的提交 `def5b15de4421ea6efba523c697a55279575e070`（合并 `wzx/echomind-0.2.4` 的提交；插件目录内容与功能提交 `3ad6d2b` 相同），路径 `plugins/echomind`。`publishTimestamp` 为该提交的 committer 时间 `2026-12-30T20:00:11-08:00`（Unix 秒 `1798689611`）。历史版本 `0.2.3`、`0.2.2`、`0.2.1`、`0.2.0`、`0.1.1`、`0.1.0` 保留原提交，插件主页改指新提交。
+
+- EchoMind 会议纪要 `0.2.4`（对应 `ECHO-1`）：
+  - **会议详情页待办交互确认与直推飞书**：新增受控宿主 RPC `pushMeetingTodos`，会议详情页待办区块支持逐条勾选、全选/取消全选、直接点击「确认并推送到飞书」（与对话确认卡共享同一套逐条幂等推送与疑似重复保护、支持部分失败断点续推、版本冲突校验 `TODOS_CHANGED`、跨账户/跨公司边界与未绑定历史会议归属校验）。
+  - **悬浮录音条支持最小化与隐藏**：`FloatingRecorderBar` 与 `liveStore` 新增展开 / 单行紧凑胶囊（最小化）/ 完全隐藏三态切换，左下角「会议记录」弹窗在录音期间直接提供标记、暂停/继续、结束与显隐切换控制（携带 `meetingId` 防过期操作误停新录音），新开录音自动恢复展开。
+  - **安全删除会议**：新增仅限宿主 RPC 的 `deleteMeeting`（不暴露为模型工具），会议详情页与侧边栏最近会议列表均提供两步内联确认删除；删除前严格做路径防越界、大小写精确目录匹配、符号链接与原始 `meeting.json` 身份校验，录音中/运行中保护，串行撤回 DataHub 知识库（离线/切账户降级告警不阻断本机删除，支持 404 容错与失败恢复），并清理声纹待上传队列、内存草稿、持久化取消事件与重试状态。
+  - **说话人改名同步更新纪要、未推送待办与知识库**：修改说话人名称时同步替换会议标题、结构化纪要正文（概要、议题标题与小结、结论、决定、待议问题）及未推送待办，同时覆盖带/不带空格的 `说话人 2` / `说话人2`（兼容已改过名的旧会议残留、不误伤 `说话人20` 或单字代词、重复保存幂等）、精确区分派活人与实际负责人并校验企业内部成员、保留已推送飞书任务与手工修订时间，通过纪要内容指纹阻断旧编辑器草稿覆盖并调度知识库同步。
+  - **双路独立审查闭环加固**：经两路只读独立审查后完成全部 6 组 P1/P2 并发、归属与边界问题整改。
+
+### 本次实际验证
+
+- **官方校验**：使用本机小智办公客户端内置的 `@deepseek-ai/dsh-plugin-market-index` 执行 `parseMarketIndex` 与 `marketInstallTarget` 校验完整索引（9 个插件、37 个版本），全部通过；`git diff --check` 通过。
+  - `marketInstallTarget` 生成的安装参数为 `git+https://gitee.com/groundhogtang/shanzhi-plugin.git#def5b15de4421ea6efba523c697a55279575e070&path:/plugins/echomind`。
+- **源码同步、双路独立审查与自动化测试**：已将 `def5b15de4421ea6efba523c697a55279575e070` 推送至 GitHub（`shanzhi-digital/shanzhi-plugin`）与 Gitee（`groundhogtang/shanzhi-plugin`、`shanzhi_ai/shanzhi-plugin`），并通过无凭据 HTTPS `git ls-remote` 确认 Gitee 远端 `refs/heads/main` 可匿名读取；经双路只读独立审查并完成 6 组问题定点整改；在合并后的 `main` 上运行 `node --check client.js` 与 `npm test`，**165/165 全部通过**（含新增 41 项回归单测）。
+- **本机桌面端安装**：已 `npm pack` 产出 `local-echomind-0.2.4.tgz`（35 文件、303.7 kB）并覆盖安装至本机小智办公桌面端（`~/.dsh/profiles/desktop`）。
+
+未验证以下内容。条目保留「公开来源、仅登记」，`engines` 保持空要求。
+- 从「发现」页刷新后经 Gitee 索引全新安装或升级至 `0.2.4`；
+- `0.2.4` 在桌面端真机 UI 交互、真实飞书任务推送及 Windows 实机上的完整联调。
+
 ## 2026-12-29：登记公文模板写作 0.2.0
 
 新增 `@local/gongwen-template` `0.2.0`，安装来源固定到 Gitee `main` 分支上的提交 `814734604c1f4b98e409448e8dc599f4b0196ddd`（合并 `wzx/gongwen-0.2.0-verified` 的提交；插件目录内容与功能提交 `0196f56` 相同），路径 `plugins/gongwen-template`。`publishTimestamp` 为该提交的 committer 时间（Unix 秒 `1798609885`）。历史版本 `0.1.7`、`0.1.6`、`0.1.5`、`0.1.0` 保留原提交，插件主页改指新提交。
